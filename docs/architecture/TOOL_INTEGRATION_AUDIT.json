@@ -1,0 +1,598 @@
+{
+  "method": "real local tools; temporary auth/storage; controlled planner; no live provider",
+  "tools": [
+    {
+      "name": "app_automation",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "browser_control",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "code_helper",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "computer_control",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "computer_settings",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "current_time",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": false,
+      "timeout_seconds": 30,
+      "verifier": true,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": {
+        "type": "string"
+      },
+      "max_attempts": 2,
+      "retry_safe": true
+    },
+    {
+      "name": "desktop_control",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "desktop_accessibility",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "dev_agent",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "developer_workspace",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "document_editor",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "file_controller",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "file_processor",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "flight_finder",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "game_updater",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "search_history",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "history_controls",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "life_log",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "macos_integrations",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "modeling",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "monitoring_controls",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "office_documents",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "open_app",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "project_runner",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "projects",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "reminder",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "repo_integrations",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "send_message",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "terminal_tmux_runner",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "video_player",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "weather_report",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "web_search",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "youtube_video",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "legacy_action",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "runtime_system_info",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": false,
+      "timeout_seconds": 30,
+      "verifier": true,
+      "adapter": "registered",
+      "live_verified": false,
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "machine": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "system",
+          "machine",
+          "release"
+        ]
+      },
+      "max_attempts": 2,
+      "retry_safe": true
+    },
+    {
+      "name": "apple_mail",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": true,
+      "adapter": "native_mail",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "whatsapp_desktop_draft",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": false,
+      "adapter": "native_whatsapp_draft",
+      "live_verified": false,
+      "output_schema": null,
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "task_document_create",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": true,
+      "adapter": "registered",
+      "live_verified": false,
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "path",
+          "bytes",
+          "sha256"
+        ]
+      },
+      "max_attempts": 1,
+      "retry_safe": false
+    },
+    {
+      "name": "task_document_read",
+      "availability": "registered",
+      "reason": null,
+      "approval_required": true,
+      "timeout_seconds": 30,
+      "verifier": true,
+      "adapter": "registered",
+      "live_verified": false,
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "path",
+          "text",
+          "sha256"
+        ]
+      },
+      "max_attempts": 1,
+      "retry_safe": false
+    }
+  ],
+  "observations": [
+    {
+      "tool": "runtime_system_info",
+      "state": "steps_verified",
+      "verified_steps": 1
+    },
+    {
+      "tool": "current_time",
+      "state": "steps_verified",
+      "verified_steps": 1
+    },
+    {
+      "tool": "task_document_create",
+      "state": "steps_verified",
+      "verified_steps": 1
+    },
+    {
+      "tool": "task_document_read",
+      "state": "steps_verified",
+      "verified_steps": 1
+    }
+  ],
+  "workflow": {
+    "state": "steps_verified",
+    "verified_steps": 3,
+    "bytes_match": true
+  },
+  "desktop_permissions": {
+    "input": false,
+    "screen": false,
+    "focus": false,
+    "notes": [
+      "macOS permission missing: Accessibility, Screen Recording. Enable it for the app running Zorvex in System Settings > Privacy & Security, then restart Zorvex."
+    ]
+  }
+}

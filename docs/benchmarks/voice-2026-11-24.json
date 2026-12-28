@@ -1,0 +1,192 @@
+{
+  "evidence": "synthetic",
+  "method": "PipelineEngine with annotated PCM input, a sample clock, and fake providers. First audio is the first nonempty PCM event from receive().",
+  "capture_frame_ms": 20,
+  "trailing_silence_added_ms": 1800,
+  "fake_provider_cost_ms": {
+    "stt": "30 + 0.1 * input duration in milliseconds",
+    "llm": 45,
+    "first_tts_chunk": 35
+  },
+  "added_latency_reference": "same run",
+  "turns": [
+    {
+      "evidence": "synthetic",
+      "name": "complete_request",
+      "input": "generated",
+      "input_sha256": "c69f224f7bacc9695757db688120444e7a99e35f25f49320fa07f44febe36343",
+      "expected_speech_end_ms": 800,
+      "endpoints": [
+        {
+          "endpoint_at_ms": 1500.0,
+          "endpoint_to_first_audio_ms": 260.0,
+          "pipeline_stages_ms": {
+            "stt": 180.0,
+            "llm": 45.0,
+            "llm_first": 45.0,
+            "tts": 35.0,
+            "tts_first": 35.0
+          }
+        }
+      ],
+      "false_cutoffs": 0,
+      "false_endpoints": 0,
+      "missed_endpoint": false,
+      "end_of_speech_to_endpoint_ms": 700.0,
+      "endpoint_to_first_audio_ms": 260.0,
+      "end_of_speech_to_first_audio_ms": 960.0,
+      "added_latency_ms": 0.0
+    },
+    {
+      "evidence": "synthetic",
+      "name": "thinking_pause",
+      "input": "generated",
+      "input_sha256": "f2266508df153c033aa11c311de727e0ffca20de9e1b07a184bde24c9051f37a",
+      "expected_speech_end_ms": 2120,
+      "endpoints": [
+        {
+          "endpoint_at_ms": 1500.0,
+          "endpoint_to_first_audio_ms": 260.0,
+          "pipeline_stages_ms": {
+            "stt": 180.0,
+            "llm": 45.0,
+            "llm_first": 45.0,
+            "tts": 35.0,
+            "tts_first": 35.0
+          }
+        },
+        {
+          "endpoint_at_ms": 2820.0,
+          "endpoint_to_first_audio_ms": 242.0,
+          "pipeline_stages_ms": {
+            "stt": 162.0,
+            "llm": 45.0,
+            "llm_first": 45.0,
+            "tts": 35.0,
+            "tts_first": 35.0
+          }
+        }
+      ],
+      "false_cutoffs": 1,
+      "false_endpoints": 0,
+      "missed_endpoint": false,
+      "end_of_speech_to_endpoint_ms": 700.0,
+      "endpoint_to_first_audio_ms": 242.0,
+      "end_of_speech_to_first_audio_ms": 942.0,
+      "added_latency_ms": 0.0
+    },
+    {
+      "evidence": "synthetic",
+      "name": "brief_noise",
+      "input": "generated",
+      "input_sha256": "9ed0ee1513d7269eac691531b797c33adf7f342316e07be9f8aaf07d6317c1e7",
+      "expected_speech_end_ms": null,
+      "endpoints": [],
+      "false_cutoffs": 0,
+      "false_endpoints": 0,
+      "missed_endpoint": false,
+      "end_of_speech_to_endpoint_ms": null,
+      "endpoint_to_first_audio_ms": null,
+      "end_of_speech_to_first_audio_ms": null,
+      "added_latency_ms": null
+    }
+  ],
+  "barge_in": {
+    "measurement": "synthetic",
+    "method": "EchoGuard and BargeInGate process synthetic tone mixtures after echo warmup. Speech intent is scripted and the tones contain no spoken words. The playback generation advances at detection and the real SpeakerBuffer callback renders its next block on a simulated DAC schedule. No hardware timing or room acoustics were measured.",
+    "frame_ms": 20,
+    "simulated_dac_lead_ms": 10,
+    "warmup_ms": 400,
+    "observation_ms": 1120,
+    "false_interrupts": 1,
+    "missed_interrupts": 1,
+    "expected_non_interruptions": 3,
+    "expected_interruptions": 3,
+    "cases": [
+      {
+        "fixture": "echo_only",
+        "measurement": "synthetic",
+        "expected_stop": false,
+        "stopped": false,
+        "false_interrupt": false,
+        "missed_interrupt": false,
+        "stimulus_duration_ms": 0,
+        "required_evidence_ms": 320,
+        "retained_onset_ms": null,
+        "stimulus_to_detector_decision_ms": null,
+        "stimulus_to_simulated_stop_ms": null,
+        "decision_to_simulated_stop_ms": null
+      },
+      {
+        "fixture": "distorted_echo_only",
+        "measurement": "synthetic",
+        "expected_stop": false,
+        "stopped": false,
+        "false_interrupt": false,
+        "missed_interrupt": false,
+        "stimulus_duration_ms": 0,
+        "required_evidence_ms": 768,
+        "retained_onset_ms": null,
+        "stimulus_to_detector_decision_ms": null,
+        "stimulus_to_simulated_stop_ms": null,
+        "decision_to_simulated_stop_ms": null
+      },
+      {
+        "fixture": "short_acknowledgment",
+        "measurement": "synthetic",
+        "expected_stop": false,
+        "stopped": true,
+        "false_interrupt": true,
+        "missed_interrupt": false,
+        "stimulus_duration_ms": 380,
+        "required_evidence_ms": 320,
+        "retained_onset_ms": 320,
+        "stimulus_to_detector_decision_ms": 320,
+        "stimulus_to_simulated_stop_ms": 330,
+        "decision_to_simulated_stop_ms": 10
+      },
+      {
+        "fixture": "short_intended_interrupt",
+        "measurement": "synthetic",
+        "expected_stop": true,
+        "stopped": false,
+        "false_interrupt": false,
+        "missed_interrupt": true,
+        "stimulus_duration_ms": 280,
+        "required_evidence_ms": 320,
+        "retained_onset_ms": null,
+        "stimulus_to_detector_decision_ms": null,
+        "stimulus_to_simulated_stop_ms": null,
+        "decision_to_simulated_stop_ms": null
+      },
+      {
+        "fixture": "sustained_interrupt",
+        "measurement": "synthetic",
+        "expected_stop": true,
+        "stopped": true,
+        "false_interrupt": false,
+        "missed_interrupt": false,
+        "stimulus_duration_ms": 960,
+        "required_evidence_ms": 320,
+        "retained_onset_ms": 320,
+        "stimulus_to_detector_decision_ms": 320,
+        "stimulus_to_simulated_stop_ms": 330,
+        "decision_to_simulated_stop_ms": 10
+      },
+      {
+        "fixture": "sustained_interrupt_with_distorted_echo",
+        "measurement": "synthetic",
+        "expected_stop": true,
+        "stopped": true,
+        "false_interrupt": false,
+        "missed_interrupt": false,
+        "stimulus_duration_ms": 960,
+        "required_evidence_ms": 768,
+        "retained_onset_ms": 780,
+        "stimulus_to_detector_decision_ms": 780,
+        "stimulus_to_simulated_stop_ms": 790,
+        "decision_to_simulated_stop_ms": 10
+      }
+    ]
+  }
+}

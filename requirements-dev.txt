@@ -1,0 +1,2 @@
+# Install the app first with setup.py; this is the test runner used for repair validation.
+pytest==9.1.1

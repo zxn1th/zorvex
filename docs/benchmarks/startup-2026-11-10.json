@@ -1,0 +1,45 @@
+{
+  "method": "headless locked-screen paths; fresh processes; temporary auth state; no live session",
+  "samples_per_path": 3,
+  "python": "3.14.4",
+  "medians": {
+    "previous": {
+      "seconds": 4.062,
+      "peak_rss_mib": 104.676
+    },
+    "current": {
+      "seconds": 1.053,
+      "peak_rss_mib": 51.309
+    }
+  },
+  "samples": {
+    "previous": [
+      {
+        "seconds": 3.5937145440111635,
+        "peak_rss_mib": 105.7265625
+      },
+      {
+        "seconds": 5.758624513007817,
+        "peak_rss_mib": 104.67578125
+      },
+      {
+        "seconds": 4.062389772996539,
+        "peak_rss_mib": 104.62890625
+      }
+    ],
+    "current": [
+      {
+        "seconds": 1.4682273579965113,
+        "peak_rss_mib": 51.94921875
+      },
+      {
+        "seconds": 1.052920689995517,
+        "peak_rss_mib": 51.30859375
+      },
+      {
+        "seconds": 0.8373353460046928,
+        "peak_rss_mib": 51.1875
+      }
+    ]
+  }
+}

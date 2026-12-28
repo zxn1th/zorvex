@@ -1,0 +1,52 @@
+{
+  "history_before": {
+    "turns": 2000,
+    "retained_messages": 4000,
+    "retained_content_chars": 6177783,
+    "python_retained_bytes": 7112689,
+    "python_peak_bytes": 7123520,
+    "elapsed_ms": 3865.54
+  },
+  "history_after": {
+    "turns": 2000,
+    "retained_messages": 14,
+    "retained_content_chars": 21630,
+    "python_retained_bytes": 26886,
+    "python_peak_bytes": 41875,
+    "elapsed_ms": 6687.98
+  },
+  "audio_before": {
+    "queue_events": 100,
+    "queued_pcm_bytes": 9600000,
+    "producer_backpressured": false
+  },
+  "audio_after": {
+    "queue_events": 32,
+    "queued_pcm_bytes": 30720,
+    "producer_backpressured": true
+  },
+  "model_cache_before": {
+    "configurations_previewed": 30,
+    "retained_models": 30,
+    "synthetic_model_bytes": 62914560,
+    "python_retained_bytes": 62924902
+  },
+  "model_cache_after": {
+    "configurations_previewed": 30,
+    "retained_models": 2,
+    "synthetic_model_bytes": 4194304,
+    "python_retained_bytes": 4195064
+  },
+  "image_budget_before": {
+    "requests": 200,
+    "input_image_base64_bytes": 2000000,
+    "elapsed_ms": 3745.9,
+    "user_turn_delivered": false
+  },
+  "image_budget_after": {
+    "requests": 200,
+    "input_image_base64_bytes": 2000000,
+    "elapsed_ms": 7.65,
+    "user_turn_delivered": true
+  }
+}

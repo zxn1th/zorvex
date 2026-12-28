@@ -1,0 +1,66 @@
+# Private credentials, sessions and TLS material. Comments must be on their
+# own lines: Git treats an inline comment as part of the filename pattern.
+config/api_keys.json
+config/api_keys.json.*
+config/.api_keys.json.*.tmp
+config/certs/
+config/whatsapp_web/
+config/editor-bridge/
+**/token*.json
+**/client_secret*.json
+*credentials*.json
+.env
+.env.*
+!.env.example
+
+# Owner memory, databases, captures and keys
+memory/*.json
+memory/*.db*
+memory/*.sqlite*
+memory/.memory-*
+memory/recordings/
+memory/screen_recording/
+memory/live_work/
+memory/task_documents/
+**/.vault.key
+**/.zorvex-backups/
+
+# Python build and test output
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments and locally staged vendor tools
+.venv/
+venv/
+env/
+ENV/
+/tools/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.kombai/
+
+# Runtime output and generated projects
+*.log
+logs/
+downloads/
+screenshots/
+uploads/
+projects/

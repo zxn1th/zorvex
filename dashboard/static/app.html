@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zorvex Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c16;
+      --surface: #151728;
+      --surface-top: #1c1e32;
+      --border: #2c3048;
+      --accent: #b4a8ff;
+      --text: #f1efff;
+      --muted: #a3a8c3;
+      --green: #86e2c0;
+      --gdim: #172c2d;
+      --danger: #ff9caa;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --shell: 65rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 48% 20%, #17172c, transparent 62%), var(--bg);
+      color: var(--text);
+    }
+    [hidden] { display: none !important; }
+    button, input { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .shell { width: min(100%, var(--shell)); margin-inline: auto; }
+    .bar {
+      flex: none;
+      border-bottom: 1px solid var(--border);
+      background: #10111d;
+    }
+    .bar-inner {
+      min-height: 4.4rem;
+      display: flex;
+      align-items: center;
+      gap: clamp(.55rem, 2vw, 1.1rem);
+      padding: .6rem clamp(.85rem, 3vw, 1.5rem);
+    }
+    .logo { display: inline-flex; align-items: center; gap: .65rem; font-size: .92rem; font-weight: 750; letter-spacing: .13em; }
+    .logo-mark {
+      width: 1.35rem;
+      height: 1.35rem;
+      flex: none;
+      border: 1px solid #c5b6ff;
+      border-radius: 50%;
+      background: radial-gradient(circle at 33% 28%, #f6f1ff, #ab91f7 33%, #443a88 66%, #191c3f 92%);
+      box-shadow: 0 0 12px #8e79ef50, inset -2px -2px 4px #19152e;
+    }
+    .pill, .enc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: .32rem .65rem;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .pill.on, .enc-badge.on { background: var(--gdim); border-color: #31514f; color: var(--green); }
+    .dot { width: .43rem; height: .43rem; flex: none; border-radius: 50%; background: currentColor; }
+    .pill.on .dot { box-shadow: 0 0 8px #86e2c059; }
+    .enc-badge { display: none; }
+    .enc-badge.on, .enc-badge.off { display: inline-flex; }
+    .url { margin-left: auto; color: var(--muted); font: .72rem ui-monospace, monospace; white-space: nowrap; }
+    .bar-inner > .btn { margin-left: auto; }
+    .url + .btn { margin-left: 0; }
+
+    .feed {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: #454969 transparent;
+      scrollbar-width: thin;
+      padding: 1.4rem clamp(.85rem, 3vw, 1.5rem);
+    }
+    .welcome {
+      flex: 1 0 auto;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 1rem;
+      padding: clamp(.4rem, 4vh, 2rem) 0;
+      text-align: center;
+      animation: enter .5s var(--ease) both;
+    }
+    .welcome h1 { margin: 0; font-size: clamp(2.25rem, 5.5vw, 3.65rem); letter-spacing: -.055em; line-height: 1.03; }
+    .welcome p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .orb-scene {
+      width: clamp(9.25rem, 35vh, 17.5rem);
+      aspect-ratio: 1;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      perspective: 36rem;
+    }
+    .orb-scene::before {
+      content: '';
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #8a68eb3b 10%, #7f68ed1b 48%, transparent 74%);
+      transform: scale(1.45);
+    }
+    .orb-core {
+      position: relative;
+      width: 62%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid #bb9dff90;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 29% 20%, #fbf4ff 0%, #c8b6ff 14%, #9771ec 35%, transparent 64%),
+        radial-gradient(ellipse at 74% 80%, #6372e1 0%, transparent 41%),
+        radial-gradient(ellipse at 52% 40%, #6553b6 12%, #2b275c 62%, #151735 100%);
+      box-shadow: inset 0 -8px 15px #161635a0, inset 4px 2px 13px #e0ccff9c, 0 0 34px #9474f15c, 0 20px 38px #080813ad;
+      animation: orb-hover 8s ease-in-out infinite;
+    }
+    .orb-core::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: repeating-linear-gradient(135deg, transparent 0 7px, #f9f0ff16 8px, transparent 9px 13px);
+      mask-image: radial-gradient(ellipse at 36% 23%, #000 5%, transparent 73%);
+    }
+    .orb-orbit {
+      position: absolute;
+      inset: 6%;
+      border: 1px solid #aa96fc79;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #a78afb43, inset 0 0 7px #b6a2ff35;
+      transform: rotate(-24deg) rotateX(68deg);
+    }
+    .orb-orbit::before {
+      content: '';
+      position: absolute;
+      inset: -9%;
+      border-radius: inherit;
+      border: 1px solid #ad9bff36;
+    }
+    .orb-orbit-front {
+      z-index: 1;
+      clip-path: inset(51% -12% -12%);
+      border-color: #d6c6ffba;
+    }
+    @keyframes orb-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+    .msg, .msg-file {
+      max-width: min(84%, 43rem);
+      overflow-wrap: anywhere;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: .7rem .9rem;
+      background: linear-gradient(155deg, var(--surface-top), var(--surface));
+      box-shadow: inset 0 1px #ffffff08, 0 5px 12px #04050e3b;
+      font-size: .91rem;
+      line-height: 1.6;
+      animation: enter .28s var(--ease) both;
+    }
+    .msg-j { align-self: flex-start; border-bottom-left-radius: .35rem; border-color: #414067; background: linear-gradient(155deg, #242345, #191a31); }
+    .msg-u { align-self: flex-end; border-bottom-right-radius: .35rem; }
+    .msg-body { white-space: pre-wrap; }
+    .msg-sys { align-self: center; text-align: center; font-size: .78rem; color: var(--muted); background: none; border: 0; box-shadow: none; padding: .15rem; }
+    .lbl, .fc-lbl { margin-bottom: .2rem; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .06em; }
+    .msg-j .lbl { color: var(--accent); }
+    .msg-file { align-self: flex-end; display: flex; align-items: center; gap: .75rem; }
+    .fc-icon { font-size: 1.35rem; flex: none; }
+    .fc-meta { min-width: 0; }
+    .fc-name { font-weight: 650; }
+    .fc-size { font-size: .75rem; color: var(--muted); }
+    .fc-bar-wrap { height: 3px; background: var(--border); border-radius: 3px; margin-top: .4rem; overflow: hidden; }
+    .fc-bar { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .15s ease-out; }
+    .fc-status { flex: none; font-size: .7rem; color: var(--muted); }
+    .fc-status.done { color: var(--green); }
+    .fc-status.err { color: var(--danger); }
+    .fc-dl { display: block; margin-top: .35rem; font-size: .77rem; color: var(--accent); text-underline-offset: .2em; }
+
+    .composer { flex: none; border-top: 1px solid var(--border); background: #10111d; }
+    .composer-inner {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .85rem clamp(.85rem, 3vw, 1.5rem) max(.85rem, env(safe-area-inset-bottom));
+    }
+    #inp {
+      flex: 1;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding: .65rem .85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      color: var(--text);
+      font-size: 1rem;
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+    #inp:focus { border-color: var(--accent); background: var(--surface-top); outline: 1px solid var(--accent); }
+    #inp::placeholder { color: var(--muted); }
+    .composer-actions { display: flex; align-items: center; gap: .45rem; }
+    .btn {
+      display: inline-grid;
+      place-items: center;
+      min-height: 2.65rem;
+      flex: none;
+      padding: .55rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: .68rem;
+      background: linear-gradient(165deg, var(--surface-top), var(--surface));
+      box-shadow: inset 0 1px #ffffff0f, 0 2px 4px #08081173;
+      color: var(--text);
+      font-size: .85rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: border-color .2s ease, background-color .2s ease, transform .2s var(--ease);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { color: var(--muted); cursor: wait; }
+    .btn-send { padding-inline: 1.05rem; color: #171128; border-color: #c4b6ff; background: linear-gradient(155deg, #d5cbff, #a38deb); }
+    .btn-wake { display: none; }
+    .btn-wake.show { display: inline-grid; color: var(--green); border-color: #31514f; }
+    .btn-icon { width: 2.65rem; padding: 0; }
+    .attach-icon {
+      width: .68rem;
+      height: 1.1rem;
+      border: 1.5px solid currentColor;
+      border-radius: 99px;
+      transform: rotate(37deg);
+      position: relative;
+    }
+    .attach-icon::after { content: ''; position: absolute; inset: 1px 2px 3px; border: 1px solid currentColor; border-radius: inherit; }
+    .mic-icon { width: .45rem; height: .77rem; margin-bottom: .26rem; background: currentColor; border-radius: .3rem; position: relative; }
+    .mic-icon::before { content: ''; position: absolute; inset: .37rem -.19rem -.2rem; border: 1px solid currentColor; border-top: 0; border-radius: 0 0 .4rem .4rem; }
+    .mic-icon::after { content: ''; position: absolute; width: 1px; height: .2rem; left: 50%; top: calc(100% + .16rem); background: currentColor; }
+    #mic-btn.recording { color: var(--danger); border-color: #8b4658; background: #381d2b; }
+    #mic-btn.recording .mic-icon { width: .68rem; height: .68rem; margin: 0; border-radius: .12rem; }
+    #mic-btn.recording .mic-icon::before, #mic-btn.recording .mic-icon::after { display: none; }
+    @media (hover: hover) {
+      .btn:hover:not(:disabled) { border-color: var(--accent); }
+      .btn-send:hover:not(:disabled) { background: #d9ceff; }
+    }
+    #toast {
+      position: fixed;
+      z-index: 2;
+      inset: 5rem auto auto 50%;
+      width: max-content;
+      max-width: calc(100% - 2rem);
+      transform: translate(-50%, -6px);
+      padding: .55rem .9rem;
+      background: #20263b;
+      border: 1px solid #494f72;
+      border-radius: .7rem;
+      box-shadow: 0 6px 18px #05050d80;
+      color: var(--text);
+      font-size: .82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s var(--ease);
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #tasks-overlay {
+      width: min(58rem, calc(100% - 2rem));
+      height: min(51rem, calc(100% - 2rem));
+      padding: 0;
+      border: 1px solid #414768;
+      border-radius: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      box-shadow: 0 24px 80px #05050ec9;
+    }
+    #tasks-overlay[open] { display: flex; flex-direction: column; animation: enter .24s var(--ease) both; }
+    #tasks-overlay::backdrop { background: #050611c9; }
+    .panel-bar { display: flex; justify-content: flex-end; padding: .55rem .85rem; border-bottom: 1px solid var(--border); }
+    #tasks-overlay iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+    @media (max-width: 42rem) {
+      .url { display: none; }
+      .url + .btn { margin-left: auto; }
+    }
+    @media (max-width: 27rem) {
+      .composer-inner { flex-wrap: wrap; }
+      #inp { flex-basis: 100%; }
+      .composer-actions { width: 100%; }
+      .btn-send { margin-left: auto; }
+      .bar-inner { min-height: 3.75rem; }
+      .logo { gap: .4rem; }
+      .enc-badge.on, .enc-badge.off { display: none; }
+      .msg, .msg-file { max-width: 94%; }
+      #tasks-overlay { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; border-radius: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" role="status"></div>
+  <header class="bar">
+    <div class="bar-inner shell">
+      <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ZORVEX</div>
+      <div class="pill" id="pill" role="status"><span class="dot" aria-hidden="true"></span><span id="st">Connecting</span></div>
+      <div class="enc-badge" id="enc">AES-GCM</div>
+      <div class="url">__IP__:__PORT__</div>
+      <button type="button" class="btn" id="tasks-btn" aria-haspopup="dialog" onclick="showTasks()">Tasks</button>
+    </div>
+  </header>
+  <main class="feed shell" id="feed" aria-label="Conversation" role="log">
+    <section class="welcome" id="welcome">
+      <div class="orb-scene" aria-hidden="true">
+        <span class="orb-orbit"></span>
+        <span class="orb-core"></span>
+        <span class="orb-orbit orb-orbit-front"></span>
+      </div>
+      <h1>Remote Control</h1>
+      <p>Send a command or use your microphone.</p>
+    </section>
+  </main>
+  <footer class="composer">
+    <div class="composer-inner shell">
+      <input id="inp" aria-label="Command" placeholder="Send a command to Zorvex…" autocomplete="off">
+      <div class="composer-actions">
+        <button type="button" class="btn btn-icon" aria-label="Attach files" title="Attach files" onclick="document.getElementById('file-inp').click()"><span class="attach-icon" aria-hidden="true"></span></button>
+        <input type="file" id="file-inp" multiple hidden>
+        <button type="button" class="btn btn-icon" id="mic-btn" aria-label="Start voice command" aria-pressed="false" onclick="doMic()" title="Start voice command"><span class="mic-icon" aria-hidden="true"></span></button>
+        <button type="button" class="btn btn-wake" id="wake" onclick="doWake()">Wake</button>
+        <button type="button" class="btn btn-send" onclick="doSend()">Send</button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="tasks-overlay" aria-label="Zorvex tasks">
+    <div class="panel-bar"><button type="button" class="btn" id="close-tasks">Back to conversation</button></div>
+    <iframe title="Zorvex tasks"></iframe>
+  </dialog>
+
+  <script>
+    // ── Auth — bearer token ───────────────────────────────────────────────────
+    const _authToken  = sessionStorage.getItem('zorvex_token');
+    const _sessionKey = sessionStorage.getItem('zorvex_key');
+
+    if (!_authToken) {
+      location.replace('/login');
+    }
+
+    function _authHeader() { return { 'Authorization': `Bearer ${_authToken}` }; }
+    async function _requestTicket(purpose, resourceId) {
+      const response = await fetch('/api/auth/ticket', {
+        method: 'POST',
+        headers: { ..._authHeader(), 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({ purpose, resource_id: resourceId }),
+      });
+      const value = await response.json();
+      if (!response.ok || !value.ticket) throw new Error(value.error || 'Could not authorize this connection');
+      return value.ticket;
+    }
+    const tasksDialog = document.getElementById('tasks-overlay');
+    const tasksButton = document.getElementById('tasks-btn');
+    const tasksFrame = tasksDialog.querySelector('iframe');
+    document.getElementById('close-tasks').onclick = () => tasksDialog.close();
+    tasksDialog.addEventListener('close', () => {
+      tasksFrame.removeAttribute('srcdoc');
+      tasksButton.focus();
+    });
+
+    async function showTasks() {
+      if (tasksDialog.open || tasksButton.disabled) return;
+      tasksButton.disabled = true;
+      try {
+        const response = await fetch('/tasks', { headers: _authHeader(), cache: 'no-store' });
+        if (!response.ok) throw new Error('Sign in again to open Tasks');
+        tasksFrame.srcdoc = await response.text();
+        tasksDialog.showModal();
+      } catch (error) {
+        toast(error.message);
+      } finally {
+        tasksButton.disabled = false;
+      }
+    }
+
+    function _authFetch(url, opts = {}) {
+      opts.headers = Object.assign({}, opts.headers, _authHeader());
+      return fetch(url, opts);
+    }
+
+    // Derive the AES-256-GCM key at pairing time. Web Crypto requires HTTPS.
+    const _AES_SALT   = 'ZORVEX-DASHBOARD-v1';
+    const _KDF_ROUNDS = 200000;
+    let _aesKey = null;
+
+    async function _initCrypto(key) {
+      if (!window.crypto || !crypto.subtle) return false;
+      try {
+        const enc  = new TextEncoder();
+        const base = await crypto.subtle.importKey(
+          'raw', enc.encode(key), 'PBKDF2', false, ['deriveKey']);
+        _aesKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: enc.encode(_AES_SALT),
+            iterations: _KDF_ROUNDS, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+        return true;
+      } catch { return false; }
+    }
+
+    async function _encrypt(plaintext) {
+      if (!_aesKey) return null;
+      try {
+        // A fresh 12-byte nonce per message. Reusing one under the same key is
+        // the single way to break GCM, so it is generated here and never
+        // stored, cached or derived from anything.
+        const nonce = crypto.getRandomValues(new Uint8Array(12));
+        const ct    = new Uint8Array(await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv: nonce },
+          _aesKey, new TextEncoder().encode(plaintext)));
+        const out = new Uint8Array(nonce.length + ct.length);
+        out.set(nonce, 0);
+        out.set(ct, nonce.length);
+        let bin = '';
+        for (const b of out) bin += String.fromCharCode(b);
+        return btoa(bin);
+      } catch { return null; }
+    }
+
+    let _encReady  = false;
+    const encBadge = document.getElementById('enc');
+    encBadge.textContent = 'AES-GCM';
+    // Deriving the key is PBKDF2 over 200k rounds, so it is awaited rather than
+    // done inline — on a phone that is a few hundred milliseconds, and blocking
+    // the parse for it would stall the whole page.
+    (async () => {
+      _encReady = _sessionKey ? await _initCrypto(_sessionKey) : false;
+      if (_encReady) {
+        encBadge.className = 'enc-badge on';
+      } else {
+        encBadge.className = 'enc-badge off';
+        encBadge.textContent = location.protocol === 'https:' ? 'TLS' : 'LOCAL DEV';
+      }
+    })();
+
+    // ── WebSocket ─────────────────────────────────────────────────────────────
+    const feed  = document.getElementById('feed');
+    const welcome = document.getElementById('welcome');
+    const pill  = document.getElementById('pill');
+    const stTxt = document.getElementById('st');
+    const wake  = document.getElementById('wake');
+
+    const _wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
+    (async () => {
+      try {
+        const ticket = await _requestTicket('ws', '/ws');
+        const socket = new WebSocket(`${_wsProto}://${location.host}/ws?ticket=${encodeURIComponent(ticket)}`);
+        socket.onopen    = () => { stTxt.textContent='Connected'; };
+        socket.onclose   = () => { pill.className='pill'; stTxt.textContent='Disconnected'; sys('Connection lost — refresh to reconnect.'); };
+        socket.onerror   = () => sys('Connection error.');
+        socket.onmessage = (e) => {
+          let m;
+          try { m = JSON.parse(e.data); } catch { return; }
+          if (!m || typeof m !== 'object') return;
+          if (m.type === 'log')           append(m.speaker, m.text);
+          if (m.type === 'status')        setStatus(m.state);
+          if (m.type === 'wake')          sys('Wake word detected — connecting…');
+          if (m.type === 'sys')           sys(m.text);
+          if (m.type === 'error')         sys(m.text || 'Command could not be accepted.');
+          if (m.type === 'file_received') _onFileReceived(m);
+        };
+      } catch (error) { sys(error.message); }
+    })();
+
+    feed.addEventListener('click', async (event) => {
+      const link = event.target.closest('a.fc-dl[data-download-name]');
+      if (!link) return;
+      event.preventDefault();
+      try {
+        const name = link.dataset.downloadName;
+        const ticket = await _requestTicket('download', name);
+        location.assign(`/uploads/${encodeURIComponent(name)}?ticket=${encodeURIComponent(ticket)}`);
+      } catch (error) { toast(error.message); }
+    });
+
+    function setStatus(s) {
+      if (s === 'active') {
+        pill.className = 'pill on'; stTxt.textContent = 'Active'; wake.classList.remove('show');
+      } else {
+        pill.className = 'pill'; stTxt.textContent = 'Sleeping'; wake.classList.add('show');
+      }
+    }
+
+    function appendEntry(entry, conversation = true) {
+      const follow = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 56;
+      if (conversation) welcome.hidden = true;
+      feed.append(entry);
+      if (follow) feed.scrollTop = feed.scrollHeight;
+    }
+
+    function append(speaker, text) {
+      const message = document.createElement('div');
+      const label = document.createElement('div');
+      const content = document.createElement('div');
+      const assistant = speaker === 'zorvex';
+      message.className = assistant ? 'msg msg-j' : 'msg msg-u';
+      label.className = 'lbl';
+      label.textContent = assistant ? 'Zorvex' : 'You';
+      content.className = 'msg-body';
+      content.textContent = text;
+      message.append(label, content);
+      appendEntry(message);
+    }
+
+    function sys(text) {
+      const d = document.createElement('div');
+      d.className = 'msg msg-sys'; d.textContent = text;
+      appendEntry(d, false);
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function addDownloadLink(container, name, label) {
+      const link = document.createElement('a');
+      link.className = 'fc-dl';
+      link.href = '#';
+      link.dataset.downloadName = name;
+      link.textContent = label;
+      container.append(link);
+    }
+
+    // ── File helpers ──────────────────────────────────────────────────────────
+    function _fileIcon(name) {
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      if (['jpg','jpeg','png','gif','webp','heic','heif','avif','bmp','svg'].includes(ext)) return '🖼️';
+      if (['mp4','mov','avi','mkv','webm','m4v','3gp'].includes(ext))                       return '🎬';
+      if (['mp3','m4a','wav','flac','aac','ogg','opus'].includes(ext))                      return '🎵';
+      if (['pdf'].includes(ext))                                                             return '📋';
+      if (['doc','docx','txt','md','rtf','odt'].includes(ext))                              return '📝';
+      if (['xls','xlsx','csv','ods'].includes(ext))                                         return '📊';
+      if (['ppt','pptx','odp'].includes(ext))                                               return '📑';
+      if (['zip','rar','7z','tar','gz','bz2','xz'].includes(ext))                          return '📦';
+      if (['apk','exe','dmg','deb','rpm','msi'].includes(ext))                              return '⚙️';
+      return '📎';
+    }
+
+    function _fmtSize(bytes) {
+      if (bytes < 1024)             return bytes + ' B';
+      if (bytes < 1024 * 1024)     return (bytes / 1024).toFixed(1) + ' KB';
+      if (bytes < 1024 ** 3)       return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+      return (bytes / 1024 ** 3).toFixed(2) + ' GB';
+    }
+
+    // ── File upload (phone → computer) ────────────────────────────────────────
+    function _uploadFile(file) {
+      const id = 'fc_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+
+      // Create file card in feed
+      const card = document.createElement('div');
+      card.className = 'msg-file';
+      card.id = id;
+      card.innerHTML = `
+        <div class="fc-icon">${_fileIcon(file.name)}</div>
+        <div class="fc-meta">
+          <div class="fc-lbl">Sending</div>
+          <div class="fc-name">${esc(file.name)}</div>
+          <div class="fc-size">${_fmtSize(file.size)}</div>
+          <div class="fc-bar-wrap"><div class="fc-bar" id="${id}_bar"></div></div>
+        </div>
+        <div class="fc-status" id="${id}_st">0%</div>
+      `;
+      appendEntry(card);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/upload');
+      xhr.setRequestHeader('Authorization', `Bearer ${_authToken}`);
+
+      xhr.upload.onprogress = (e) => {
+        if (!e.lengthComputable) return;
+        const pct = Math.round(e.loaded / e.total * 100);
+        const bar = document.getElementById(`${id}_bar`);
+        const st  = document.getElementById(`${id}_st`);
+        if (bar) bar.style.transform = `scaleX(${pct / 100})`;
+        if (st)  st.textContent  = pct + '%';
+      };
+
+      xhr.onload = () => {
+        const bar  = document.getElementById(`${id}_bar`);
+        const st   = document.getElementById(`${id}_st`);
+        const meta = card.querySelector('.fc-meta');
+        const lbl  = card.querySelector('.fc-lbl');
+        if (xhr.status === 200) {
+          let savedName = file.name;
+          try { savedName = JSON.parse(xhr.responseText).name || file.name; } catch {}
+          if (bar)  { bar.style.transform = 'scaleX(1)'; bar.style.background = 'var(--green)'; }
+          if (st)   { st.textContent = '✓'; st.className = 'fc-status done'; }
+          if (lbl)  lbl.textContent = 'Sent';
+          if (meta) addDownloadLink(meta, savedName, 'Download back');
+          toast('File sent!');
+        } else {
+          let errMsg = 'Upload failed';
+          try { errMsg = JSON.parse(xhr.responseText).error || errMsg; } catch {}
+          if (bar) bar.style.background = 'var(--danger)';
+          if (st)  { st.textContent = 'ERR'; st.className = 'fc-status err'; }
+          if (lbl) lbl.textContent = errMsg;
+        }
+      };
+
+      xhr.onerror = () => {
+        const st  = document.getElementById(`${id}_st`);
+        const lbl = card.querySelector('.fc-lbl');
+        if (st)  { st.textContent = 'ERR'; st.className = 'fc-status err'; }
+        if (lbl) lbl.textContent = 'Connection error';
+      };
+
+      const fd = new FormData();
+      fd.append('file', file);
+      xhr.send(fd);
+    }
+
+    // File received by another WebSocket client (e.g., second open tab)
+    function _onFileReceived(m) {
+      if (typeof m.name !== 'string') return;
+      const card  = document.createElement('div');
+      card.className = 'msg-file';
+      card.innerHTML = `
+        <div class="fc-icon">${_fileIcon(m.name)}</div>
+        <div class="fc-meta">
+          <div class="fc-lbl">Received</div>
+          <div class="fc-name">${esc(m.name)}</div>
+          <div class="fc-size">${_fmtSize(m.size)}</div>
+        </div>
+        <div class="fc-status done">✓</div>
+      `;
+      addDownloadLink(card.querySelector('.fc-meta'), m.name, 'Download');
+      appendEntry(card);
+      toast('File received on computer!');
+    }
+
+    // File input change handler
+    document.getElementById('file-inp').addEventListener('change', function () {
+      Array.from(this.files).forEach(_uploadFile);
+      this.value = ''; // reset so the same file can be re-sent
+    });
+
+    // ── Commands ──────────────────────────────────────────────────────────────
+    let _sendingCommand = false;
+    async function doSend() {
+      if (_sendingCommand) return;
+      const inp = document.getElementById('inp');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      _sendingCommand = true;
+      try {
+        const enc = await _encrypt(txt);
+        const response = await _authFetch('/api/command', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(enc ? { enc } : { text: txt })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || result.detail || 'Command was not accepted.');
+        if (inp.value.trim() === txt) inp.value = '';
+        append('user', txt);
+      } catch (error) {
+        sys(error.message || 'Could not confirm the command was accepted. Check Zorvex before retrying.');
+      } finally {
+        _sendingCommand = false;
+      }
+    }
+
+    async function doWake() {
+      try {
+        const response = await _authFetch('/api/wake', { method: 'POST' });
+        if (!response.ok) throw new Error('Wake request failed; check your connection and sign-in.');
+        sys('Wake signal accepted.');
+      } catch (error) { sys(error.message); }
+    }
+
+    document.getElementById('inp').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); doSend(); }
+    });
+
+    // ── Toast ─────────────────────────────────────────────────────────────────
+    let _toastTimer;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── Real-time Voice — PCM16 WebSocket → Gemini Live ──────────────────────
+    const micBtn = document.getElementById('mic-btn');
+    let voiceSession = null;
+
+    function setMicState(label, recording = false) {
+      micBtn.title = label;
+      micBtn.setAttribute('aria-label', label);
+      micBtn.setAttribute('aria-pressed', String(recording));
+      micBtn.classList.toggle('recording', recording);
+    }
+
+    const PHONE_MIC_RATE = 16000;
+
+    function createPhoneResampler(sourceRate) {
+      if (!Number.isFinite(sourceRate) || sourceRate <= 0) throw new RangeError('Invalid microphone sample rate');
+      const pcm16 = sample => Number.isFinite(sample)
+        ? Math.max(-32768, Math.min(32767, Math.round(sample * 32768))) : 0;
+      if (sourceRate === PHONE_MIC_RATE) {
+        return (input, emit) => {
+          for (const sample of input) emit(pcm16(sample));
+        };
+      }
+
+      // A two-pole low-pass preserves the speech band and attenuates the
+      // frequencies that would fold back when reducing the input rate.
+      const angle = 2 * Math.PI * 7000 / sourceRate;
+      const cosine = Math.cos(angle);
+      const alpha = Math.sin(angle) / Math.SQRT2;
+      const lowpass = sourceRate > PHONE_MIC_RATE;
+      const b0 = lowpass ? (1 - cosine) / (2 * (1 + alpha)) : 1;
+      const a1 = lowpass ? -2 * cosine / (1 + alpha) : 0;
+      const a2 = lowpass ? (1 - alpha) / (1 + alpha) : 0;
+      let delay1 = 0;
+      let delay2 = 0;
+      let phase = 0;
+      let sum = 0;
+
+      return (input, emit) => {
+        for (const inputSample of input) {
+          const raw = Number.isFinite(inputSample) ? inputSample : 0;
+          const sample = b0 * raw + delay1;
+          if (lowpass) {
+            delay1 = 2 * b0 * raw - a1 * sample + delay2;
+            delay2 = b0 * raw - a2 * sample;
+          }
+          // Integrate each source sample over its share of the output interval.
+          // A partial interval survives across input blocks.
+          let remaining = PHONE_MIC_RATE;
+          while (remaining > 0) {
+            const needed = sourceRate - phase;
+            if (remaining < needed) {
+              sum += sample * remaining;
+              phase += remaining;
+              break;
+            }
+            emit(pcm16((sum + sample * needed) / sourceRate));
+            remaining -= needed;
+            sum = 0;
+            phase = 0;
+          }
+        }
+      };
+    }
+
+    function createPhoneCapture(sourceRate, send) {
+      const resample = createPhoneResampler(sourceRate);
+      const frame = new DataView(new ArrayBuffer(2048));
+      let offset = 0;
+      const writeSample = sample => {
+        frame.setInt16(offset, sample, true);
+        offset += 2;
+        if (offset === frame.byteLength) {
+          send(frame.buffer);
+          offset = 0;
+        }
+      };
+      const capture = input => resample(input, writeSample);
+      capture.flush = () => {
+        if (offset) {
+          send(frame.buffer.slice(0, offset));
+          offset = 0;
+        }
+      };
+      return capture;
+    }
+
+    function stopVoice(flush = false) {
+      if (!voiceSession) return;
+      const { node, context, stream, socket, capture } = voiceSession;
+      if (flush) capture?.flush();
+      voiceSession = null;
+      node?.disconnect();
+      if (context && context.state !== 'closed') context.close().catch(() => {});
+      stream?.getTracks().forEach(track => track.stop());
+      if (socket && socket.readyState < WebSocket.CLOSING) socket.close();
+      setMicState('Start voice command');
+    }
+
+    async function connectCapture(session) {
+      const { context, socket, stream } = session;
+      const rate = context.sampleRate;
+      const source = context.createMediaStreamSource(stream);
+      const send = pcm => {
+        // Keep the microphone stream current when the connection falls behind.
+        if (voiceSession === session && socket.readyState === WebSocket.OPEN
+            && socket.bufferedAmount + pcm.byteLength <= 16384) socket.send(pcm);
+      };
+      const capture = createPhoneCapture(rate, send);
+      session.capture = capture;
+      const workletCode = `class ZorvexCapture extends AudioWorkletProcessor {
+        process(inputs) {
+          const mono = inputs[0]?.[0];
+          if (mono) this.port.postMessage(mono);
+          return true;
+        }
+      }
+      registerProcessor('zorvex-capture', ZorvexCapture);`;
+      const url = URL.createObjectURL(new Blob([workletCode], { type: 'application/javascript' }));
+      try {
+        await context.audioWorklet.addModule(url);
+        if (voiceSession !== session) return;
+        const node = new AudioWorkletNode(context, 'zorvex-capture');
+        session.node = node;
+        node.port.onmessage = event => capture(event.data);
+        source.connect(node);
+      } catch (error) {
+        if (voiceSession !== session) return;
+        session.node?.disconnect();
+        // Compatibility path for browsers without AudioWorklet.
+        const node = context.createScriptProcessor(4096, 1, 1);
+        session.node = node;
+        node.onaudioprocess = event => capture(event.inputBuffer.getChannelData(0));
+        source.connect(node);
+        node.connect(context.destination);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+
+      setMicState('Stop voice command', true);
+      sys('Voice live · speak now');
+      toast('Microphone live');
+    }
+
+    async function doMic() {
+      if (voiceSession) { stopVoice(true); return; }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        sys('Voice commands need a secure dashboard connection and browser microphone access.');
+        return;
+      }
+
+      const session = {};
+      voiceSession = session;
+      setMicState('Cancel voice connection');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+        });
+        if (voiceSession !== session) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        session.stream = stream;
+        try { session.context = new AudioContext({ sampleRate: PHONE_MIC_RATE }); }
+        catch { session.context = new AudioContext(); }
+        if (session.context.state === 'suspended') await session.context.resume();
+        if (voiceSession !== session) return;
+
+        const ticket = await _requestTicket('ws', '/ws/phone-audio');
+        if (voiceSession !== session) return;
+        const socket = new WebSocket(
+          `${_wsProto}://${location.host}/ws/phone-audio?ticket=${encodeURIComponent(ticket)}`
+        );
+        session.socket = socket;
+        socket.binaryType = 'arraybuffer';
+        socket.onopen = () => connectCapture(session).catch(error => {
+          if (voiceSession !== session) return;
+          sys('Could not capture audio: ' + error.message);
+          stopVoice();
+        });
+        socket.onclose = () => { if (voiceSession === session) stopVoice(); };
+        socket.onerror = () => {
+          if (voiceSession !== session) return;
+          sys('Voice connection failed.');
+          stopVoice();
+        };
+      } catch (error) {
+        if (voiceSession !== session) return;
+        sys(error.name === 'NotAllowedError'
+          ? 'Microphone access was denied. Allow it in your browser’s site settings.'
+          : error.message || 'Could not start the voice command.');
+        stopVoice();
+      }
+    }
+    window.addEventListener('pagehide', () => stopVoice());
+  </script>
+</body>
+</html>

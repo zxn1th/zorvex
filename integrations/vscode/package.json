@@ -1,0 +1,6 @@
+{
+  "name": "workspace-bridge", "displayName": "Zorvex Workspace Bridge", "publisher": "zorvex",
+  "version": "1.0.0", "engines": {"vscode": "^1.85.0"}, "main": "./extension.js",
+  "activationEvents": ["onUri", "onStartupFinished"], "description": "Local, single-use command handoff from Zorvex to a visible VS Code terminal.",
+  "capabilities": {"untrustedWorkspaces": {"supported": false}}, "license": "MIT"
+}

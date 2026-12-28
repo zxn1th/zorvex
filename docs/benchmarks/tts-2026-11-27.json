@@ -1,0 +1,1346 @@
+{
+  "date_ist": "2026-11-27",
+  "hardware": {
+    "model": "MacBookAir8,1",
+    "arch": "x86_64",
+    "logical_cpu_count": 4,
+    "memory_gib": 8,
+    "macos": "14.8.9",
+    "desktop_python": "3.14.4",
+    "piper_diagnostic_python": "3.12.15"
+  },
+  "measurements": {
+    "historical_launch_log": {
+      "speaker_stream_opens": 795,
+      "opens_with_starvation_report": 72,
+      "starvation_counter_reports": 176,
+      "reports_with_hardware_underruns": 0
+    },
+    "quiet_core_audio": {
+      "device": "MacBook Air Speakers",
+      "nominal_device_rate": 48000.0,
+      "shared_frames": 512,
+      "measurements": [
+        {
+          "rate": 48000,
+          "opened_rate": 48000.0,
+          "frames": 512,
+          "frames_observed": [
+            512
+          ],
+          "callbacks": 375,
+          "open_ms": 87.31,
+          "pa_latency_ms": 29.58,
+          "dac_ahead_ms": 13.14,
+          "callback_period_median_ms": 10.67,
+          "max_callback_gap_ms": 10.76,
+          "pa_cpu_load": 0.00677,
+          "close_ms_from_deadline": 142.76,
+          "hardware_underruns": 0,
+          "status": []
+        },
+        {
+          "rate": 24000,
+          "opened_rate": 24000.0,
+          "frames": 512,
+          "frames_observed": [
+            512
+          ],
+          "callbacks": 190,
+          "open_ms": 43.35,
+          "pa_latency_ms": 59.17,
+          "dac_ahead_ms": 15.11,
+          "callback_period_median_ms": 21.33,
+          "max_callback_gap_ms": 21.46,
+          "pa_cpu_load": 0.00328,
+          "close_ms_from_deadline": 187.07,
+          "hardware_underruns": 0,
+          "status": []
+        },
+        {
+          "rate": 44100,
+          "opened_rate": 44100.0,
+          "frames": 512,
+          "frames_observed": [
+            512
+          ],
+          "callbacks": 348,
+          "open_ms": 55.11,
+          "pa_latency_ms": 32.2,
+          "dac_ahead_ms": 19.5,
+          "callback_period_median_ms": 10.67,
+          "max_callback_gap_ms": 21.44,
+          "pa_cpu_load": 0.0043,
+          "close_ms_from_deadline": 168.41,
+          "hardware_underruns": 0,
+          "status": []
+        }
+      ]
+    },
+    "synthetic_boundary_replay_real_callback": {
+      "rate": 24000,
+      "frames": 512,
+      "expected_positive_frames": 4608,
+      "expected_negative_frames": 480,
+      "before": [
+        {
+          "marker": "tool_pause",
+          "elapsed_boundary_silence_ms": 0.0,
+          "greatest_near_boundary_sample_jump": 24000,
+          "last_positive_level": 12000,
+          "first_negative_level": -12000,
+          "positive_frames": 4607,
+          "negative_frames": 479,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 23
+        },
+        {
+          "marker": "tool_pause",
+          "elapsed_boundary_silence_ms": 0.0,
+          "greatest_near_boundary_sample_jump": 24000,
+          "last_positive_level": 12000,
+          "first_negative_level": -12000,
+          "positive_frames": 4607,
+          "negative_frames": 479,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 22
+        },
+        {
+          "marker": "tool_pause",
+          "elapsed_boundary_silence_ms": 0.0,
+          "greatest_near_boundary_sample_jump": 24000,
+          "last_positive_level": 12000,
+          "first_negative_level": -12000,
+          "positive_frames": 4607,
+          "negative_frames": 479,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 22
+        },
+        {
+          "marker": "reply_end",
+          "elapsed_boundary_silence_ms": 0.0,
+          "greatest_near_boundary_sample_jump": 24000,
+          "last_positive_level": 12000,
+          "first_negative_level": -12000,
+          "positive_frames": 4607,
+          "negative_frames": 479,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 23
+        },
+        {
+          "marker": "reply_end",
+          "elapsed_boundary_silence_ms": 0.0,
+          "greatest_near_boundary_sample_jump": 24000,
+          "last_positive_level": 12000,
+          "first_negative_level": -12000,
+          "positive_frames": 4607,
+          "negative_frames": 479,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 23
+        },
+        {
+          "marker": "reply_end",
+          "elapsed_boundary_silence_ms": 0.0,
+          "greatest_near_boundary_sample_jump": 24000,
+          "last_positive_level": 12000,
+          "first_negative_level": -12000,
+          "positive_frames": 4607,
+          "negative_frames": 479,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 22
+        }
+      ],
+      "after": [
+        {
+          "marker": "tool_pause",
+          "elapsed_boundary_silence_ms": 18.42,
+          "greatest_near_boundary_sample_jump": 170,
+          "last_positive_level": 169,
+          "first_negative_level": -169,
+          "positive_frames": 4678,
+          "negative_frames": 478,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 23
+        },
+        {
+          "marker": "tool_pause",
+          "elapsed_boundary_silence_ms": 18.42,
+          "greatest_near_boundary_sample_jump": 170,
+          "last_positive_level": 169,
+          "first_negative_level": -169,
+          "positive_frames": 4678,
+          "negative_frames": 478,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 22
+        },
+        {
+          "marker": "tool_pause",
+          "elapsed_boundary_silence_ms": 18.42,
+          "greatest_near_boundary_sample_jump": 170,
+          "last_positive_level": 169,
+          "first_negative_level": -169,
+          "positive_frames": 4678,
+          "negative_frames": 478,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 22
+        },
+        {
+          "marker": "reply_end",
+          "elapsed_boundary_silence_ms": 18.42,
+          "greatest_near_boundary_sample_jump": 170,
+          "last_positive_level": 169,
+          "first_negative_level": -169,
+          "positive_frames": 4678,
+          "negative_frames": 478,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 23
+        },
+        {
+          "marker": "reply_end",
+          "elapsed_boundary_silence_ms": 18.42,
+          "greatest_near_boundary_sample_jump": 170,
+          "last_positive_level": 169,
+          "first_negative_level": -169,
+          "positive_frames": 4678,
+          "negative_frames": 478,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 22
+        },
+        {
+          "marker": "reply_end",
+          "elapsed_boundary_silence_ms": 18.42,
+          "greatest_near_boundary_sample_jump": 170,
+          "last_positive_level": 169,
+          "first_negative_level": -169,
+          "positive_frames": 4678,
+          "negative_frames": 478,
+          "hardware_underruns": 0,
+          "status_flags": [],
+          "callbacks": 23
+        }
+      ]
+    },
+    "synthetic_source_gap_real_callback": {
+      "rate": 48000,
+      "frames": 512,
+      "before": [
+        {
+          "case": "gap",
+          "first_pcm_at_dac_ms": 15.24,
+          "contiguous_rendered_ms": 642.91,
+          "longest_interior_gap_ms": 162.38,
+          "callbacks": 99,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": null,
+          "confirmed_late_end_markers": null,
+          "confirmed_rebuffer_ms": 0,
+          "target_ms": 398.5
+        },
+        {
+          "case": "gap",
+          "first_pcm_at_dac_ms": 18.23,
+          "contiguous_rendered_ms": 642.91,
+          "longest_interior_gap_ms": 162.38,
+          "callbacks": 99,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": null,
+          "confirmed_late_end_markers": null,
+          "confirmed_rebuffer_ms": 0,
+          "target_ms": 399.3125
+        },
+        {
+          "case": "late_end",
+          "first_pcm_at_dac_ms": 20.0,
+          "contiguous_rendered_ms": 242.96,
+          "longest_interior_gap_ms": 0.0,
+          "callbacks": 99,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": null,
+          "confirmed_late_end_markers": null,
+          "confirmed_rebuffer_ms": 0,
+          "target_ms": 240.0
+        },
+        {
+          "case": "late_end",
+          "first_pcm_at_dac_ms": 21.4,
+          "contiguous_rendered_ms": 242.96,
+          "longest_interior_gap_ms": 0.0,
+          "callbacks": 98,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": null,
+          "confirmed_late_end_markers": null,
+          "confirmed_rebuffer_ms": 0,
+          "target_ms": 240.0
+        }
+      ],
+      "after": [
+        {
+          "case": "gap",
+          "first_pcm_at_dac_ms": 21.93,
+          "contiguous_rendered_ms": 642.92,
+          "longest_interior_gap_ms": 151.71,
+          "callbacks": 99,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": 1,
+          "confirmed_late_end_markers": 0,
+          "confirmed_rebuffer_ms": 154.66,
+          "target_ms": 391.8541666666667
+        },
+        {
+          "case": "gap",
+          "first_pcm_at_dac_ms": 20.62,
+          "contiguous_rendered_ms": 642.92,
+          "longest_interior_gap_ms": 151.71,
+          "callbacks": 99,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": 1,
+          "confirmed_late_end_markers": 0,
+          "confirmed_rebuffer_ms": 154.67,
+          "target_ms": 393.0
+        },
+        {
+          "case": "late_end",
+          "first_pcm_at_dac_ms": 19.81,
+          "contiguous_rendered_ms": 242.96,
+          "longest_interior_gap_ms": 0.0,
+          "callbacks": 99,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": 0,
+          "confirmed_late_end_markers": 1,
+          "confirmed_rebuffer_ms": 0.0,
+          "target_ms": 240.0
+        },
+        {
+          "case": "late_end",
+          "first_pcm_at_dac_ms": 20.54,
+          "contiguous_rendered_ms": 242.96,
+          "longest_interior_gap_ms": 0.0,
+          "callbacks": 98,
+          "empty_bytes": 0,
+          "hardware_underruns": 0,
+          "status": [],
+          "detected_exhaustion": 1,
+          "confirmed_mid_rebuffers": 0,
+          "confirmed_late_end_markers": 1,
+          "confirmed_rebuffer_ms": 0.0,
+          "target_ms": 240.0
+        }
+      ]
+    },
+    "system_synthesis_before": {
+      "initial": [
+        {
+          "case": "short",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 2346.01,
+          "first_pcm_ms": 2229.71,
+          "audio_s": 1.0217,
+          "rtf": 2.29625,
+          "chunks": 44,
+          "output_rate": 24000,
+          "max_gap_ms": 22.73,
+          "peak": 0.6954346,
+          "rms": 0.1167345,
+          "dc": -9.43e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "numbers",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 615.74,
+          "first_pcm_ms": 54.37,
+          "audio_s": 5.9675,
+          "rtf": 0.10318,
+          "chunks": 258,
+          "output_rate": 24000,
+          "max_gap_ms": 36.08,
+          "peak": 0.8809814,
+          "rms": 0.1306551,
+          "dc": -2.89e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "hindi",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 2179.29,
+          "first_pcm_ms": 2076.92,
+          "audio_s": 3.3437,
+          "rtf": 0.65177,
+          "chunks": 144,
+          "output_rate": 24000,
+          "max_gap_ms": 12.1,
+          "peak": 0.9326782,
+          "rms": 0.1268408,
+          "dc": -2.85e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "mixed",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 252.21,
+          "first_pcm_ms": 19.19,
+          "audio_s": 5.0388,
+          "rtf": 0.05005,
+          "chunks": 218,
+          "output_rate": 24000,
+          "max_gap_ms": 20.49,
+          "peak": 0.9287109,
+          "rms": 0.1132883,
+          "dc": -2.96e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "long",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 3765.58,
+          "first_pcm_ms": 314.18,
+          "audio_s": 95.4108,
+          "rtf": 0.03947,
+          "chunks": 4114,
+          "output_rate": 24000,
+          "max_gap_ms": 67.29,
+          "peak": 0.8965454,
+          "rms": 0.1337278,
+          "dc": -5e-06,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        }
+      ],
+      "warm": [
+        {
+          "case": "short",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 45.59,
+          "first_pcm_ms": 13.42,
+          "audio_s": 1.0217,
+          "rtf": 0.04462,
+          "chunks": 44,
+          "output_rate": 24000,
+          "max_gap_ms": 0.8,
+          "peak": 0.6954346,
+          "rms": 0.1167345,
+          "dc": -9.43e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "numbers",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 154.8,
+          "first_pcm_ms": 18.47,
+          "audio_s": 5.9675,
+          "rtf": 0.02594,
+          "chunks": 258,
+          "output_rate": 24000,
+          "max_gap_ms": 8.33,
+          "peak": 0.8809814,
+          "rms": 0.1306551,
+          "dc": -2.89e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "hindi",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 370.21,
+          "first_pcm_ms": 296.98,
+          "audio_s": 3.3437,
+          "rtf": 0.11072,
+          "chunks": 144,
+          "output_rate": 24000,
+          "max_gap_ms": 8.94,
+          "peak": 0.9326782,
+          "rms": 0.1268408,
+          "dc": -2.85e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "mixed",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 127.37,
+          "first_pcm_ms": 12.78,
+          "audio_s": 5.0388,
+          "rtf": 0.02528,
+          "chunks": 218,
+          "output_rate": 24000,
+          "max_gap_ms": 8.76,
+          "peak": 0.9287109,
+          "rms": 0.1132883,
+          "dc": -2.96e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "short",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 233.16,
+          "first_pcm_ms": 199.17,
+          "audio_s": 1.0217,
+          "rtf": 0.22822,
+          "chunks": 44,
+          "output_rate": 24000,
+          "max_gap_ms": 0.88,
+          "peak": 0.6954346,
+          "rms": 0.1167345,
+          "dc": -9.43e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "numbers",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 170.75,
+          "first_pcm_ms": 21.89,
+          "audio_s": 5.9675,
+          "rtf": 0.02861,
+          "chunks": 258,
+          "output_rate": 24000,
+          "max_gap_ms": 11.96,
+          "peak": 0.8809814,
+          "rms": 0.1306551,
+          "dc": -2.89e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "hindi",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 553.93,
+          "first_pcm_ms": 418.62,
+          "audio_s": 3.3437,
+          "rtf": 0.16566,
+          "chunks": 144,
+          "output_rate": 24000,
+          "max_gap_ms": 12.39,
+          "peak": 0.9326782,
+          "rms": 0.1268408,
+          "dc": -2.85e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "mixed",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 680.71,
+          "first_pcm_ms": 33.67,
+          "audio_s": 5.0388,
+          "rtf": 0.1351,
+          "chunks": 218,
+          "output_rate": 24000,
+          "max_gap_ms": 504.17,
+          "peak": 0.9287109,
+          "rms": 0.1132883,
+          "dc": -2.96e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "short",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 1286.87,
+          "first_pcm_ms": 1261.96,
+          "audio_s": 1.0217,
+          "rtf": 1.25958,
+          "chunks": 44,
+          "output_rate": 24000,
+          "max_gap_ms": 2.55,
+          "peak": 0.6954346,
+          "rms": 0.1167345,
+          "dc": -9.43e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "numbers",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 281.4,
+          "first_pcm_ms": 19.98,
+          "audio_s": 5.9675,
+          "rtf": 0.04715,
+          "chunks": 258,
+          "output_rate": 24000,
+          "max_gap_ms": 25.86,
+          "peak": 0.8809814,
+          "rms": 0.1306551,
+          "dc": -2.89e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "hindi",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 429.29,
+          "first_pcm_ms": 345.47,
+          "audio_s": 3.3437,
+          "rtf": 0.12839,
+          "chunks": 144,
+          "output_rate": 24000,
+          "max_gap_ms": 9.11,
+          "peak": 0.9326782,
+          "rms": 0.1268408,
+          "dc": -2.85e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "mixed",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 127.8,
+          "first_pcm_ms": 19.24,
+          "audio_s": 5.0388,
+          "rtf": 0.02536,
+          "chunks": 218,
+          "output_rate": 24000,
+          "max_gap_ms": 8.78,
+          "peak": 0.9287109,
+          "rms": 0.1132883,
+          "dc": -2.96e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        }
+      ],
+      "rapid": [
+        {
+          "case": "rapid1",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 199.96,
+          "first_pcm_ms": 165.21,
+          "audio_s": 1.2307,
+          "rtf": 0.16248,
+          "chunks": 54,
+          "output_rate": 24000,
+          "max_gap_ms": 11.9,
+          "peak": 0.8014221,
+          "rms": 0.1153682,
+          "dc": 2.28e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "rapid2",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 249.35,
+          "first_pcm_ms": 218.18,
+          "audio_s": 1.2539,
+          "rtf": 0.19886,
+          "chunks": 55,
+          "output_rate": 24000,
+          "max_gap_ms": 10.95,
+          "peak": 0.8000793,
+          "rms": 0.1182619,
+          "dc": -0.0001495,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "rapid3",
+          "engine": "AVSpeechSynthesizer",
+          "synth_ms": 297.89,
+          "first_pcm_ms": 265.73,
+          "audio_s": 1.0913,
+          "rtf": 0.27296,
+          "chunks": 47,
+          "output_rate": 24000,
+          "max_gap_ms": 0.91,
+          "peak": 0.7939758,
+          "rms": 0.1259221,
+          "dc": 7.64e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        }
+      ],
+      "cleanup": {
+        "close_ms": 12.01,
+        "child_exit": -9,
+        "provider_worker_cleared": true
+      },
+      "recovery": {
+        "case": "recovery",
+        "engine": "AVSpeechSynthesizer",
+        "synth_ms": 1667.11,
+        "first_pcm_ms": 1590.56,
+        "audio_s": 1.3003,
+        "rtf": 1.28207,
+        "chunks": 57,
+        "output_rate": 24000,
+        "max_gap_ms": 6.66,
+        "peak": 0.7368164,
+        "rms": 0.1332259,
+        "dc": -0.0001422,
+        "nonfinite": 0,
+        "clipping_pct": 0.0
+      },
+      "resources": {
+        "total_wall_s": 15.825,
+        "total_cpu_s": 11.296,
+        "peak_worker_rss_kib": 49212,
+        "parent_maxrss_bytes": 88162304
+      },
+      "native_signal": [
+        {
+          "case": "short",
+          "rates": [
+            22050
+          ],
+          "dtype": "float32",
+          "chunks": 44,
+          "peak": 0.7063293,
+          "rms": 0.1177844,
+          "dc": -8.7e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "numbers",
+          "rates": [
+            22050
+          ],
+          "dtype": "float32",
+          "chunks": 257,
+          "peak": 0.8832397,
+          "rms": 0.1310524,
+          "dc": -2.87e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "hindi",
+          "rates": [
+            22050
+          ],
+          "dtype": "float32",
+          "chunks": 144,
+          "peak": 0.940033,
+          "rms": 0.1275627,
+          "dc": -2.28e-05,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        },
+        {
+          "case": "mixed",
+          "rates": [
+            22050
+          ],
+          "dtype": "float32",
+          "chunks": 218,
+          "peak": 0.9417419,
+          "rms": 0.1118219,
+          "dc": 8.5e-06,
+          "nonfinite": 0,
+          "clipping_pct": 0.0
+        }
+      ]
+    },
+    "system_synthesis_recheck": {
+      "provider": "system",
+      "platform": "Darwin",
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "pcm_format": "signed 16-bit little-endian",
+      "wall_s": 7.0878049790044315,
+      "process_cpu_s": 2.3884760000000003,
+      "child_cpu_s": 3.738569,
+      "process_max_rss_bytes": 90394624,
+      "child_max_rss_bytes": 50462720,
+      "cases": [
+        {
+          "fixture": "short",
+          "repetition": 1,
+          "frames": 24520,
+          "peak_fs": 0.6954345703125,
+          "rms_fs": 0.11673452276743859,
+          "dc_offset_fs": -9.427342873801998e-05,
+          "full_scale_percent": 0.0,
+          "synthesis_s": 1.4388017799938098,
+          "audio_s": 1.0216666666666667,
+          "realtime_factor": 1.408288854806339,
+          "first_pcm_s": 1.3886841799831018,
+          "max_pcm_gap_s": 0.014432080031838268,
+          "chunks": 44,
+          "voice": "AVSpeechSynthesizer"
+        },
+        {
+          "fixture": "numbers",
+          "repetition": 1,
+          "frames": 143221,
+          "peak_fs": 0.8809814453125,
+          "rms_fs": 0.13065505945678776,
+          "dc_offset_fs": -2.8865779396985254e-05,
+          "full_scale_percent": 0.0,
+          "synthesis_s": 0.29560914903413504,
+          "audio_s": 5.9675416666666665,
+          "realtime_factor": 0.04953616841677716,
+          "first_pcm_s": 0.044230986037291586,
+          "max_pcm_gap_s": 0.04377328301779926,
+          "chunks": 258,
+          "voice": "AVSpeechSynthesizer"
+        },
+        {
+          "fixture": "hindi",
+          "repetition": 1,
+          "frames": 80248,
+          "peak_fs": 0.93267822265625,
+          "rms_fs": 0.1268408429625027,
+          "dc_offset_fs": -2.852713594692391e-05,
+          "full_scale_percent": 0.0,
+          "synthesis_s": 1.3093208079808392,
+          "audio_s": 3.3436666666666666,
+          "realtime_factor": 0.3915823371490896,
+          "first_pcm_s": 1.1460756760207005,
+          "max_pcm_gap_s": 0.010382475971709937,
+          "chunks": 144,
+          "voice": "AVSpeechSynthesizer"
+        },
+        {
+          "fixture": "mixed",
+          "repetition": 1,
+          "frames": 120930,
+          "peak_fs": 0.9287109375,
+          "rms_fs": 0.11328833627755125,
+          "dc_offset_fs": -2.9564929010455427e-05,
+          "full_scale_percent": 0.0,
+          "synthesis_s": 0.16671018296619877,
+          "audio_s": 5.03875,
+          "realtime_factor": 0.03308562301487448,
+          "first_pcm_s": 0.01995619898661971,
+          "max_pcm_gap_s": 0.012740887003019452,
+          "chunks": 218,
+          "voice": "AVSpeechSynthesizer"
+        },
+        {
+          "fixture": "long",
+          "repetition": 1,
+          "frames": 2289860,
+          "peak_fs": 0.89654541015625,
+          "rms_fs": 0.1337278152200887,
+          "dc_offset_fs": -4.961502021752968e-06,
+          "full_scale_percent": 0.0,
+          "synthesis_s": 3.7836670330143534,
+          "audio_s": 95.41083333333333,
+          "realtime_factor": 0.039656576730605575,
+          "first_pcm_s": 0.3065937139908783,
+          "max_pcm_gap_s": 0.0343936329591088,
+          "chunks": 4114,
+          "voice": "AVSpeechSynthesizer"
+        }
+      ]
+    },
+    "piper_reference_before": [
+      {
+        "case": "environment",
+        "piper": "1.8.0",
+        "onnx": "1.23.2",
+        "numpy": "2.5.5",
+        "ort_available": [
+          "CoreMLExecutionProvider",
+          "AzureExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "cpu_cores": 4
+      },
+      {
+        "case": "asset",
+        "file": "en_US-ryan-medium.onnx",
+        "bytes": 63221984,
+        "sha256": "33b53106e049f68a51f014e4fa10bf5a04e0f7d6668692dc05228cc4554c1d71",
+        "catalog_match": true
+      },
+      {
+        "case": "asset",
+        "file": "en_US-ryan-medium.onnx.json",
+        "bytes": 6382,
+        "sha256": "d29061675e660113d51f81650e922134d94cab750271f9ce2bcb05121f925a60",
+        "catalog_match": true
+      },
+      {
+        "case": "model",
+        "voice": "en_US-ryan-medium",
+        "load_s": 4.881043295026757,
+        "rate_hz": 22050,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "raw_without_normalize": {
+          "frames": 19712,
+          "peak": 0.525177001953125,
+          "rms": 0.08793662751883397,
+          "dc": -7.397787911551339e-05,
+          "rail_pct": 0.0,
+          "max_adjacent_step": 0.267547607421875,
+          "invalid": 0
+        },
+        "max_rss_mb": 146.5
+      },
+      {
+        "case": "asset",
+        "file": "hi_IN-rohan-medium.onnx",
+        "bytes": 62950044,
+        "sha256": "b65dc80fb34d9dcd1cf684cb297966a34983bbc93bb1696fe207f32b0b33a091",
+        "catalog_match": true
+      },
+      {
+        "case": "asset",
+        "file": "hi_IN-rohan-medium.onnx.json",
+        "bytes": 5041,
+        "sha256": "07b9ae19bd0bac7fbbc99f7ee69c91245eb5470e926632c31fc0c50ba653c817",
+        "catalog_match": true
+      },
+      {
+        "case": "model",
+        "voice": "hi_IN-rohan-medium",
+        "load_s": 2.251335156033747,
+        "rate_hz": 22050,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "raw_without_normalize": {
+          "frames": 66816,
+          "peak": 0.820526123046875,
+          "rms": 0.15686306536395075,
+          "dc": 0.0002564228357483144,
+          "rail_pct": 0.0,
+          "max_adjacent_step": 0.4342041015625,
+          "invalid": 0
+        },
+        "max_rss_mb": 258.87109375
+      },
+      {
+        "case": "short_en",
+        "voice": "en_US-ryan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 0.264560243987944,
+        "first_pcm_s": 0.2644625349785201,
+        "cpu_s": 0.44237900000000074,
+        "output_s": 0.9404166666666667,
+        "rtf": 0.29214345521812163,
+        "chunks": 19,
+        "max_rss_mb": 266.296875,
+        "frames": 21734,
+        "peak": 0.994903564453125,
+        "rms": 0.15191112960267592,
+        "dc": -0.00012655934798659358,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.324798583984375,
+        "invalid": 0
+      },
+      {
+        "case": "numbers_en",
+        "voice": "en_US-ryan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 1.8404391889926046,
+        "first_pcm_s": 0.42490394599735737,
+        "cpu_s": 2.783365,
+        "output_s": 5.99075,
+        "rtf": 0.3099499290238965,
+        "chunks": 120,
+        "max_rss_mb": 333.05859375,
+        "frames": 141827,
+        "peak": 0.993865966796875,
+        "rms": 0.1585669775137323,
+        "dc": -0.0001481682028738137,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.5113525390625,
+        "invalid": 0
+      },
+      {
+        "case": "long_en",
+        "voice": "en_US-ryan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 3.3467622169991955,
+        "first_pcm_s": 0.3584986549685709,
+        "cpu_s": 5.286242999999999,
+        "output_s": 11.226833333333333,
+        "rtf": 0.2977954909591718,
+        "chunks": 227,
+        "max_rss_mb": 362.30859375,
+        "frames": 269723,
+        "peak": 0.99188232421875,
+        "rms": 0.17018375377853878,
+        "dc": -0.00012600060065239384,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.56195068359375,
+        "invalid": 0
+      },
+      {
+        "case": "short_hi",
+        "voice": "hi_IN-rohan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 0.9503814310301095,
+        "first_pcm_s": 0.3465115540311672,
+        "cpu_s": 1.6299220000000005,
+        "output_s": 2.995375,
+        "rtf": 0.29593622494334937,
+        "chunks": 68,
+        "max_rss_mb": 404.28125,
+        "frames": 80248,
+        "peak": 0.99920654296875,
+        "rms": 0.19710500293035688,
+        "dc": 0.0004007858384369782,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.46453857421875,
+        "invalid": 0
+      },
+      {
+        "case": "mixed_hi",
+        "voice": "hi_IN-rohan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 1.5183191579999402,
+        "first_pcm_s": 0.7614389330265112,
+        "cpu_s": 2.4245809999999963,
+        "output_s": 4.957458333333333,
+        "rtf": 0.30771022100621986,
+        "chunks": 100,
+        "max_rss_mb": 409.875,
+        "frames": 118422,
+        "peak": 0.98065185546875,
+        "rms": 0.19364354889288618,
+        "dc": 0.0003313887063122245,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.4337158203125,
+        "invalid": 0
+      },
+      {
+        "case": "concurrent_3",
+        "elapsed_s": 4.373959310003556,
+        "first_pcm_s": [
+          0.7602883150102571,
+          0.7901784369605593,
+          1.03333303402178
+        ],
+        "pcm_bytes": [
+          46812,
+          148794,
+          283654
+        ]
+      },
+      {
+        "case": "event_loop",
+        "target_heartbeat_s": 0.01,
+        "max_heartbeat_s": 0.03310978604713455
+      }
+    ],
+    "piper_reference_after": [
+      {
+        "case": "environment",
+        "piper": "1.8.0",
+        "onnx": "1.23.2",
+        "numpy": "2.5.5",
+        "ort_available": [
+          "CoreMLExecutionProvider",
+          "AzureExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "cpu_cores": 4
+      },
+      {
+        "case": "asset",
+        "file": "en_US-ryan-medium.onnx",
+        "bytes": 63221984,
+        "sha256": "33b53106e049f68a51f014e4fa10bf5a04e0f7d6668692dc05228cc4554c1d71",
+        "catalog_match": true
+      },
+      {
+        "case": "asset",
+        "file": "en_US-ryan-medium.onnx.json",
+        "bytes": 6382,
+        "sha256": "d29061675e660113d51f81650e922134d94cab750271f9ce2bcb05121f925a60",
+        "catalog_match": true
+      },
+      {
+        "case": "model",
+        "voice": "en_US-ryan-medium",
+        "load_s": 5.115722693968564,
+        "rate_hz": 22050,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "raw_without_normalize": {
+          "frames": 22016,
+          "peak": 0.53485107421875,
+          "rms": 0.08723894364009535,
+          "dc": -6.426905476769735e-05,
+          "rail_pct": 0.0,
+          "max_adjacent_step": 0.23822021484375,
+          "invalid": 0
+        },
+        "max_rss_mb": 147.93359375
+      },
+      {
+        "case": "asset",
+        "file": "hi_IN-rohan-medium.onnx",
+        "bytes": 62950044,
+        "sha256": "b65dc80fb34d9dcd1cf684cb297966a34983bbc93bb1696fe207f32b0b33a091",
+        "catalog_match": true
+      },
+      {
+        "case": "asset",
+        "file": "hi_IN-rohan-medium.onnx.json",
+        "bytes": 5041,
+        "sha256": "07b9ae19bd0bac7fbbc99f7ee69c91245eb5470e926632c31fc0c50ba653c817",
+        "catalog_match": true
+      },
+      {
+        "case": "model",
+        "voice": "hi_IN-rohan-medium",
+        "load_s": 5.068824079993647,
+        "rate_hz": 22050,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "raw_without_normalize": {
+          "frames": 66560,
+          "peak": 0.873870849609375,
+          "rms": 0.16028635029085098,
+          "dc": 0.00029259690871605504,
+          "rail_pct": 0.0,
+          "max_adjacent_step": 0.474395751953125,
+          "invalid": 0
+        },
+        "max_rss_mb": 259.2890625
+      },
+      {
+        "case": "short_en",
+        "voice": "en_US-ryan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 0.5030715760076419,
+        "first_pcm_s": 0.5029533170163631,
+        "cpu_s": 0.6734620000000007,
+        "output_s": 0.952,
+        "rtf": 0.515838580884534,
+        "chunks": 20,
+        "max_rss_mb": 264.2734375,
+        "frames": 23406,
+        "peak": 0.9832763671875,
+        "rms": 0.16396334461590661,
+        "dc": -0.0001370331308612108,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.4068603515625,
+        "invalid": 0
+      },
+      {
+        "case": "numbers_en",
+        "voice": "en_US-ryan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 2.2302806910010986,
+        "first_pcm_s": 0.3732439609593712,
+        "cpu_s": 3.181788000000001,
+        "output_s": 5.828208333333333,
+        "rtf": 0.37373525240032096,
+        "chunks": 121,
+        "max_rss_mb": 346.00390625,
+        "frames": 143221,
+        "peak": 0.99920654296875,
+        "rms": 0.1592532639966741,
+        "dc": -0.00013342898571907665,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.551361083984375,
+        "invalid": 0
+      },
+      {
+        "case": "long_en",
+        "voice": "en_US-ryan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 4.702895988011733,
+        "first_pcm_s": 0.5045641340548173,
+        "cpu_s": 6.068002999999997,
+        "output_s": 11.122375,
+        "rtf": 0.4268423800425883,
+        "chunks": 224,
+        "max_rss_mb": 368.71484375,
+        "frames": 264429,
+        "peak": 0.99615478515625,
+        "rms": 0.16667916524698528,
+        "dc": -0.00012760269035030434,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.562408447265625,
+        "invalid": 0
+      },
+      {
+        "case": "short_hi",
+        "voice": "hi_IN-rohan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 0.8171526110381819,
+        "first_pcm_s": 0.27419156598625705,
+        "cpu_s": 1.4221999999999966,
+        "output_s": 3.007,
+        "rtf": 0.2728047777116995,
+        "chunks": 61,
+        "max_rss_mb": 409.21875,
+        "frames": 71889,
+        "peak": 0.994964599609375,
+        "rms": 0.19739678394390744,
+        "dc": 0.000360439303561741,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.44879150390625,
+        "invalid": 0
+      },
+      {
+        "case": "mixed_hi",
+        "voice": "hi_IN-rohan-medium",
+        "source_hz": 22050,
+        "output_hz": 24000,
+        "elapsed_s": 1.452652616018895,
+        "first_pcm_s": 0.9351291509810835,
+        "cpu_s": 2.272894000000001,
+        "output_s": 4.969083333333334,
+        "rtf": 0.2923381474152969,
+        "chunks": 100,
+        "max_rss_mb": 436.83203125,
+        "frames": 119258,
+        "peak": 0.998321533203125,
+        "rms": 0.1911799112096728,
+        "dc": 0.00031508430849830306,
+        "rail_pct": 0.0,
+        "max_adjacent_step": 0.448760986328125,
+        "invalid": 0
+      },
+      {
+        "case": "concurrent_3",
+        "elapsed_s": 3.0037325140438043,
+        "first_pcm_s": [
+          0.7633359740138985,
+          0.7801955580362119,
+          0.8690318989683874
+        ],
+        "pcm_bytes": [
+          46812,
+          142106,
+          280312
+        ]
+      },
+      {
+        "case": "event_loop",
+        "target_heartbeat_s": 0.01,
+        "max_heartbeat_s": 0.017609833041206002
+      }
+    ],
+    "piper_paired_zero_noise": [
+      {
+        "case": "short_en",
+        "pairs": 4,
+        "pcm_bit_identical": true,
+        "before": [
+          0.37248696948518045,
+          0.37231746647739783,
+          0.6048784999999999
+        ],
+        "after": [
+          0.5128754655015655,
+          0.512806955492124,
+          0.5402705000000001
+        ]
+      },
+      {
+        "case": "paragraph_en",
+        "pairs": 4,
+        "pcm_bit_identical": true,
+        "before": [
+          3.7420057310082484,
+          0.9434344494948164,
+          3.4725559999999973
+        ],
+        "after": [
+          3.5222399620106444,
+          0.9264687615213916,
+          3.533878000000003
+        ]
+      },
+      {
+        "case": "hindi",
+        "pairs": 4,
+        "pcm_bit_identical": true,
+        "before": [
+          1.1194930310011841,
+          0.4152118649799377,
+          1.6895804999999982
+        ],
+        "after": [
+          0.9538682579877786,
+          0.3459194870083593,
+          1.5208130000000004
+        ]
+      },
+      {
+        "case": "mixed",
+        "pairs": 4,
+        "pcm_bit_identical": true,
+        "before": [
+          1.9449308239854872,
+          1.093471647502156,
+          2.5047390000000007
+        ],
+        "after": [
+          1.9950641619798262,
+          1.2213717919948976,
+          2.4689630000000022
+        ]
+      }
+    ],
+    "simulated_unfinished_segment_resume": {
+      "hold_before_s": 0.75,
+      "hold_after_s": 1.25,
+      "simulated_device_open_ms": 35,
+      "source_resume_after_listening_s": 0.88,
+      "before": {
+        "device_opens": 2,
+        "resumed_pcm_to_callback_ms": 67.7
+      },
+      "after": {
+        "device_opens": 1,
+        "resumed_pcm_to_callback_ms": 13.0,
+        "confirmed_rebuffer_ms": 1048.0
+      }
+    }
+  },
+  "scope": [
+    "Only zeros reached the physical output during the Core Audio probes. Rendered samples were inspected in memory.",
+    "System and Piper benchmarks used fixed synthetic text. Piper timing varies with random synthesis and host load.",
+    "The historical log counters included delayed end markers. They do not enumerate confirmed audible mid-reply gaps."
+  ]
+}
